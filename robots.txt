@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sohamg1245-byte.github.io/IAHC-Institute-of-Academic-Harmony-Cooperation/sitemap.xml
