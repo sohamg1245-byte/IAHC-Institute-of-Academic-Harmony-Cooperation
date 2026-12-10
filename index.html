@@ -1,10 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c0b1e">
-<title>IAHC · PYQ, notes and flashcards</title>
+<meta name="description" content="IAHC is a free learning platform for Maharashtra State Board SSC and HSC students. Explore previous-year questions, study resources, revision notes and flashcards in one place.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sohamg1245-byte.github.io/IAHC-Institute-of-Academic-Harmony-Cooperation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IAHC">
+<meta property="og:title" content="IAHC – Free Maharashtra SSC &amp; HSC Study Resources">
+<meta property="og:description" content="Organise your Maharashtra Board preparation with previous-year questions, revision resources and flashcards.">
+<meta property="og:url" content="https://sohamg1245-byte.github.io/IAHC-Institute-of-Academic-Harmony-Cooperation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IAHC – Free Maharashtra SSC &amp; HSC Study Resources">
+<meta name="twitter:description" content="A student-first learning platform for Maharashtra SSC and HSC preparation.">
+<title>IAHC – Free Maharashtra SSC &amp; HSC Study Resources</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "IAHC",
+  "alternateName": "Institute of Academic Harmony & Cooperation",
+  "url": "https://sohamg1245-byte.github.io/IAHC-Institute-of-Academic-Harmony-Cooperation/",
+  "description": "A student-first learning platform offering study resources for Maharashtra State Board SSC and HSC students."
+}
+</script>
 <style>
 :root{--bg:#0c0b1e;--panel:#15142e;--panel2:#1c1b3a;--line:#2e2c58;--text:#f1f0ff;--muted:#a5a3cc;--blue:#8b7bff;--blue2:#6d4df2;--gold:#ffc857;--green:#3ddbb0;--red:#ff7a90}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
@@ -177,6 +198,34 @@ body{background:radial-gradient(950px 560px at 88% -8%,#34277c 0%,transparent 65
 </style>
 </head>
 <body class="locked">
+<main id="publicHome" aria-label="IAHC public homepage">
+ <header class="public-nav">
+  <div class="public-brand"><span class="public-brand-mark" aria-hidden="true">IA</span><span>IAHC</span></div>
+  <div class="public-nav-actions">
+   <button class="public-theme" id="publicThemeToggle" type="button" aria-label="Switch colour theme">☀ Theme</button>
+   <button class="public-login" id="publicLoginBtn" type="button">Log in</button>
+   <button class="public-start" id="publicStartBtn" type="button">Start learning</button>
+  </div>
+ </header>
+ <section class="public-main">
+  <div class="public-hero">
+   <div class="public-eyebrow">A student-first learning initiative</div>
+   <h1>Learn with clarity.<br><span>Prepare with confidence.</span></h1>
+   <p>IAHC is a learning platform created to support Maharashtra State Board SSC and HSC students. Find previous-year questions, organise revision resources and practise important concepts — in one learning space.</p>
+   <div class="public-hero-actions">
+    <button class="public-start" id="publicHeroStartBtn" type="button">Start learning →</button>
+    <button class="public-secondary" id="publicExploreBtn" type="button">Explore what’s inside</button>
+   </div>
+  </div>
+  <section class="public-features" id="publicFeatures" aria-label="Learning resources">
+   <article class="public-feature"><div class="public-feature-icon" aria-hidden="true">✎</div><h2>Previous-year questions</h2><p>Use a focused question bank to practise board-style questions and strengthen exam preparation.</p></article>
+   <article class="public-feature"><div class="public-feature-icon" aria-hidden="true">▤</div><h2>Study and revision resources</h2><p>Keep notes, chapter resources and important learning material organised for revision.</p></article>
+   <article class="public-feature"><div class="public-feature-icon" aria-hidden="true">✧</div><h2>Chapter-wise flashcards</h2><p>Review key terms and concepts with flashcards and make regular revision more active.</p></article>
+  </section>
+  <section class="public-about"><h2>About IAHC</h2><p>IAHC — Institute of Academic Harmony &amp; Cooperation — is built around a simple idea: learning resources should be accessible and useful to students. The platform is focused on Maharashtra SSC and HSC board preparation, with an aim to make learning more organised and approachable.</p></section>
+ </section>
+ <footer class="public-footer">IAHC · Institute of Academic Harmony &amp; Cooperation · Maharashtra SSC &amp; HSC learning resources</footer>
+</main>
 <div class="auth login-mode" id="authScreen">
  <button class="theme-toggle auth-theme-toggle" id="authThemeToggle" type="button" aria-label="Switch colour theme"><span class="theme-icon">☀</span><span class="theme-label">Light mode</span></button>
  <div class="auth-layout">
@@ -492,6 +541,13 @@ try{applyTheme(localStorage.getItem(THEME_KEY)||'dark');}catch(e){applyTheme('da
 document.getElementById('authThemeToggle').addEventListener('click',toggleTheme);
 document.getElementById('appThemeToggle').addEventListener('click',toggleTheme);
 
+// ---------------- PUBLIC LANDING PAGE ----------------
+function openAuth(mode){document.body.classList.add('show-auth');setAuthMode(mode||'login');}
+function closeAuth(){document.body.classList.remove('show-auth');}
+['publicStartBtn','publicHeroStartBtn','publicLoginBtn'].forEach(id=>{const el=$(id);if(el)el.addEventListener('click',()=>openAuth('login'));});
+const exploreBtn=$('publicExploreBtn');if(exploreBtn)exploreBtn.addEventListener('click',()=>{$('publicFeatures').scrollIntoView({behavior:'smooth',block:'center'});});
+const publicThemeBtn=$('publicThemeToggle');if(publicThemeBtn)publicThemeBtn.addEventListener('click',toggleTheme);
+
 // ---------------- LOGIN ----------------
 const USERS_KEY='iahc_users_v1',SESSION_KEY='iahc_session_v1';let authMode='login';
 function getUsers(){try{const u=JSON.parse(localStorage.getItem(USERS_KEY)||'{}');return u&&typeof u==='object'&&!Array.isArray(u)?u:{};}catch(e){return {};}}
@@ -514,7 +570,7 @@ $('authForm').addEventListener('submit',async e=>{e.preventDefault();const err=$
  }
  localStorage.setItem(SESSION_KEY,email);e.target.reset();enterApp({...users[email],email});showView('dashboard');
 });
-$('logoutBtn').addEventListener('click',()=>{localStorage.removeItem(SESSION_KEY);document.body.classList.add('locked');setAuthMode('login');});
+$('logoutBtn').addEventListener('click',()=>{localStorage.removeItem(SESSION_KEY);document.body.classList.add('locked');document.body.classList.remove('show-auth');setAuthMode('login');});
 (function(){const email=localStorage.getItem(SESSION_KEY),u=email&&getUsers()[email];if(u)enterApp({...u,email});})();
 
 // ---------------- CHAPTER PYQs ----------------
@@ -529,6 +585,19 @@ function chapterDocHtml(subject,chapter,autoPrint){
 .sidebar .brand-logo{width:58px;height:44px}
 .brand{align-items:center}
 @media(max-width:850px){.auth-intro .brand-logo{width:150px;height:92px}}
+
+/* Public SEO landing page shown before the existing sign-in screen */
+#publicHome{min-height:100vh;display:none;color:#f5f3ff;background:radial-gradient(1000px 620px at 12% 0%,#33277d 0%,transparent 62%),radial-gradient(850px 560px at 100% 100%,#16475a 0%,transparent 60%),#0c0b1e}
+body.locked #publicHome{display:block}body.show-auth #publicHome{display:none}#authScreen{display:none}body.show-auth #authScreen{display:grid}
+.public-nav{max-width:1180px;margin:auto;padding:24px clamp(20px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.public-brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px}.public-brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#8b7bff,#5b3fd6);box-shadow:0 8px 24px #5b3fd655;font-size:20px}
+.public-nav-actions{display:flex;align-items:center;gap:10px}.public-nav-actions button{border-radius:10px;padding:10px 15px;font-weight:700}
+.public-theme{background:#ffffff12;border:1px solid #ffffff2a;color:#f5f3ff}.public-login{background:transparent;border:1px solid #8b7bff;color:#f5f3ff}.public-start{background:linear-gradient(135deg,#8b7bff,#5b3fd6);border:1px solid #a99aff;color:white;box-shadow:0 10px 25px #5b3fd644}
+.public-main{max-width:1180px;margin:auto;padding:clamp(42px,8vh,92px) clamp(20px,5vw,56px) 54px}.public-hero{max-width:790px}.public-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b7aaff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.public-hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.04;letter-spacing:-2.5px;margin:20px 0}.public-hero h1 span{background:linear-gradient(90deg,#b5a8ff,#7de2d0);background-clip:text;-webkit-background-clip:text;color:transparent}.public-hero p{max-width:680px;color:#c5c1e2;font-size:clamp(16px,2vw,19px);line-height:1.8;margin:0}.public-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.public-hero-actions button{padding:13px 19px;border-radius:11px;font-weight:800}.public-secondary{background:#ffffff0d;border:1px solid #ffffff2b;color:#f5f3ff}
+.public-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(54px,9vh,96px)}.public-feature{padding:22px;border-radius:16px;background:linear-gradient(145deg,#1d1a43dd,#12112cdd);border:1px solid #ffffff1c;box-shadow:0 14px 36px #0002}.public-feature-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#302967;color:#c9bfff;font-size:20px}.public-feature h2{font-size:17px;margin:16px 0 7px}.public-feature p{color:#aaa6ce;font-size:13px;line-height:1.7;margin:0}.public-about{margin-top:48px;padding:25px;border:1px solid #ffffff1c;border-radius:16px;background:#ffffff08}.public-about h2{font-size:20px;margin:0 0 8px}.public-about p{max-width:850px;color:#bcb8dc;line-height:1.8;margin:0}.public-footer{max-width:1180px;margin:auto;padding:20px clamp(20px,5vw,56px) 32px;color:#8e8ab5;font-size:12px;border-top:1px solid #ffffff15}
+html[data-theme="light"] #publicHome{color:#17152f;background:radial-gradient(1000px 620px at 12% 0%,#e5e0ff 0%,transparent 62%),radial-gradient(850px 560px at 100% 100%,#d9f4f0 0%,transparent 60%),#f7f6ff}
+html[data-theme="light"] .public-hero p,html[data-theme="light"] .public-about p{color:#514d70}html[data-theme="light"] .public-feature{background:#ffffffd9;border-color:#dcd8f4}html[data-theme="light"] .public-feature p{color:#625e7d}html[data-theme="light"] .public-about{background:#ffffffa8;border-color:#dcd8f4}html[data-theme="light"] .public-theme,html[data-theme="light"] .public-login,html[data-theme="light"] .public-secondary{color:#30295b;border-color:#c9c2ef;background:#ffffffa8}html[data-theme="light"] .public-footer{color:#6d688a;border-color:#dedaf1}
+@media(max-width:700px){.public-nav{padding-top:18px}.public-nav-actions{gap:7px}.public-nav-actions button{padding:9px 10px;font-size:12px}.public-hero h1{letter-spacing:-1.5px}.public-features{grid-template-columns:1fr}.public-feature{padding:19px}.public-main{padding-top:45px}}
 </style>
 </head><body><div class="bar"><button onclick="window.print()">Print / Save as PDF</button>In the print window choose “Save as PDF” as the destination.</div><h1>${escapeHtml(chapter)}</h1><div class="sub">IAHC · ${escapeHtml(activeBoard)} · ${escapeHtml(subject)} · ${list.length} question${list.length===1?'':'s'}</div>${body}${autoPrint?'<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},400)})<\/script>':''}</body></html>`;
 }
