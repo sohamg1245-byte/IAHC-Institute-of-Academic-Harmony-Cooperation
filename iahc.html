@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0b1e">
+<title>IAHC · PYQ, notes and flashcards</title>
+<style>
+:root{--bg:#0c0b1e;--panel:#15142e;--panel2:#1c1b3a;--line:#2e2c58;--text:#f1f0ff;--muted:#a5a3cc;--blue:#8b7bff;--blue2:#6d4df2;--gold:#ffc857;--green:#3ddbb0;--red:#ff7a90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:#100f26;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b7bff,#5b3fd6);display:grid;place-items:center;font-weight:800;color:white}.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}
+.nav-label{color:#8582b8;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:-12px}
+.nav{display:grid;gap:6px}.nav button{background:transparent;border:0;color:#bdbbe6;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#25235a;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-note{margin-top:auto;border:1px solid var(--line);background:#17163a;padding:14px;border-radius:12px;color:var(--muted);font-size:12px}.sidebar-note b{display:block;color:var(--text);margin-bottom:4px}
+.main{min-width:0}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0e0d24}.crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;align-items:center;gap:12px}.private-pill{border:1px solid #275744;color:#83e0b8;background:#102b27;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#3b3787;color:#e0dbff;font-weight:700}
+.content{padding:30px 34px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.welcome h1{font-size:29px;line-height:1.2;margin:7px 0}.welcome p{color:var(--muted);margin:0}.primary{background:var(--blue2);color:white;border:1px solid #8b7bff;padding:10px 15px;border-radius:9px;font-weight:700}.primary:hover{background:#7e63f5}.secondary{background:#24224f;color:#e6e3ff;border:1px solid #3d3b78;padding:9px 13px;border-radius:9px}.danger{background:#3b202b;color:#ffb8bd;border:1px solid #633541;padding:8px 11px;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}.stat,.panel,.subject-card{background:var(--panel);border:1px solid var(--line);border-radius:14px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#2b2866;color:#c3baff}.stat strong{font-size:27px;display:block;margin-top:8px}.stat small{color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.subject-card{padding:18px;cursor:pointer;transition:.18s}.subject-card:hover{transform:translateY(-2px);border-color:#8b7bff}.subject-head{display:flex;align-items:center;justify-content:space-between}.subject-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#2b2866;font-size:20px}.subject-card h3{margin:13px 0 2px;font-size:16px}.subject-card p{margin:0;color:var(--muted);font-size:12px}.subject-count{color:#c3baff;font-size:12px;margin-top:15px}
+.panel{padding:20px}.toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-bottom:15px}.field{width:100%;background:#0f0e28;border:1px solid #3a3875;border-radius:9px;padding:10px 12px;color:var(--text);outline:none}.field:focus{border-color:var(--blue)}textarea.field{resize:vertical;min-height:100px}.question-list{display:grid;gap:10px}.question{padding:15px;border:1px solid #33316a;border-radius:11px;background:#121130}.q-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}.tag{font-size:10px;color:#d0c9ff;background:#272563;border:1px solid #3f3c8a;padding:3px 7px;border-radius:20px}.tag.gold{color:#f6d18a;background:#332b1b;border-color:#554322}.question h3{font-size:14px;font-weight:600;margin:0 0 10px;white-space:pre-wrap}.q-actions{display:flex;gap:8px;flex-wrap:wrap}.answer{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;color:#d5d3f5;white-space:pre-wrap}.answer.show{display:block}.empty{text-align:center;padding:35px 12px;color:var(--muted)}.empty b{display:block;color:var(--text);margin-bottom:5px}
+.view{display:none}.view.active{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-row{display:grid;gap:6px}.form-row label{font-size:12px;color:#cfcdf0}.form-row.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;align-items:center;margin-top:15px}.hint{color:var(--muted);font-size:12px;margin-top:12px}
+.paper-list{display:grid;gap:10px;margin-top:14px}.paper-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121130;border:1px solid var(--line);padding:12px;border-radius:10px}.paper-item small{display:block;color:var(--muted)}.hidden{display:none!important}
+.toast{position:fixed;right:22px;bottom:22px;background:#173d35;border:1px solid #2d705e;color:#c6ffe9;padding:12px 16px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+/* Flashcards and paper library */
+.flash-toolbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.flash-card{min-height:190px;background:linear-gradient(145deg,#2a2766,#121130);border:1px solid #4a47a0;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.flash-card .face-label{font-size:10px;letter-spacing:1.2px;color:#b3a8ff;font-weight:800}.flash-card h3{font-size:16px;margin:12px 0;white-space:pre-wrap}.flash-card .flip-hint{font-size:11px;color:var(--muted)}.flash-card.flipped{background:linear-gradient(145deg,#173b39,#102a2d);border-color:#347b6c}.flash-card.flipped .face-label{color:#8ce0c2}.flash-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.flash-actions button{font-size:12px;padding:7px 9px}.progress-track{height:8px;background:#2c2a5c;border-radius:20px;overflow:hidden;margin:8px 0 14px}.progress-fill{height:100%;background:var(--green);width:0;transition:width .2s}.paper-meta{min-width:0}.paper-meta strong{display:block;overflow-wrap:anywhere}.paper-actions{display:flex;gap:7px;flex-wrap:wrap}.paper-item .secondary,.paper-item .danger{font-size:12px;padding:7px 9px}
+/* In-app paper viewer: avoids opening opaque blob:null URLs in a new tab */
+.paper-viewer{position:fixed;inset:0;z-index:1000;background:#060512;display:none;flex-direction:column}
+.paper-viewer.open{display:flex}.paper-viewer-bar{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#14132e;border-bottom:1px solid var(--line)}
+.paper-viewer-title{min-width:0;overflow-wrap:anywhere;font-weight:700}.paper-viewer-body{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;background:#26244f}
+.paper-viewer-body iframe{width:100%;height:100%;border:0;background:white}.paper-viewer-body img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:650px){.flash-toolbar{grid-template-columns:1fr}.paper-item{align-items:flex-start;flex-direction:column}}
+@media(max-width:900px){.app{grid-template-columns:210px 1fr}.content{padding:24px}.topbar{padding:0 24px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:10;left:-260px;top:0;bottom:0;width:250px;transition:.2s;box-shadow:15px 0 40px #0008}.sidebar.open{left:0}.mobile-menu{display:inline-block;background:transparent;border:0;color:white;font-size:22px;margin-right:12px}.topbar{height:62px;padding:0 15px}.crumb{margin-right:auto}.content{padding:22px 15px}.welcome{display:block}.welcome .primary{margin-top:16px}.welcome h1{font-size:25px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.subject-grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-row.full{grid-column:auto}.private-pill{display:none}}
+
+body{background:radial-gradient(1100px 560px at 85% -10%,#2b2073 0%,transparent 62%),radial-gradient(800px 500px at -10% 110%,#1a3a5c55 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.primary{background:linear-gradient(135deg,#7c5cff,#5b3fd6);border-color:#9b86ff}.primary:hover{background:linear-gradient(135deg,#8d70ff,#6b4ee6)}
+.subject-card:hover{box-shadow:0 12px 32px #5b3fd633}.brand-mark{box-shadow:0 6px 18px #5b3fd655}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.locked .app,body.locked .toast{display:none}body:not(.locked) .auth{display:none}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-card{width:100%;max-width:410px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px 30px;box-shadow:0 24px 70px #0009}
+.auth-brand{padding:0;margin-bottom:22px}.auth-card h2{margin:0 0 4px;font-size:24px}.auth-sub{color:var(--muted);margin:0 0 18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0f0e28;border:1px solid var(--line);padding:4px;border-radius:11px;margin-bottom:16px}
+.auth-tabs button{background:transparent;border:0;color:var(--muted);padding:9px;border-radius:8px;font-weight:600}.auth-tabs button.active{background:#2b2866;color:white}
+.auth form{display:grid;gap:13px}.auth .primary{width:100%;padding:12px;margin-top:4px}.auth-error{color:var(--red);font-size:13px;min-height:18px}
+.auth-note{color:var(--muted);font-size:12px;margin:14px 0 0}.auth.login-mode .signup-only{display:none}
+@media(max-width:650px){.top-actions label{display:none}.top-actions{gap:8px}.auth-card{padding:26px 20px}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.chapter-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}.chapter-card h3{margin:0 0 3px;font-size:16px}.chapter-card p{margin:0 0 12px;color:var(--muted);font-size:12px}.chapter-file{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px;overflow-wrap:anywhere}.chapter-file .secondary{font-size:12px;padding:6px 9px;flex-shrink:0}
+</style>
+</head>
+<body class="locked">
+<div class="auth login-mode" id="authScreen">
+ <div class="auth-card">
+  <div class="brand auth-brand"><div class="brand-mark">I</div><div><strong>IAHC</strong><small>PYQ · Notes · Flashcards</small></div></div>
+  <h2 id="authTitle">Welcome back</h2>
+  <p class="auth-sub" id="authSub">Log in to continue your revision.</p>
+  <div class="auth-tabs"><button type="button" id="tabLogin" class="active">Log in</button><button type="button" id="tabSignup">Sign up</button></div>
+  <form id="authForm" novalidate>
+   <div class="form-row signup-only"><label for="authName">Full name</label><input class="field" id="authName" autocomplete="name" placeholder="Your name"></div>
+   <div class="form-row"><label for="authEmail">Email</label><input class="field" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   <div class="form-row"><label for="authPass">Password</label><input class="field" id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+   <div class="auth-error" id="authError" role="alert"></div>
+   <button class="primary" type="submit" id="authSubmit">Log in</button>
+  </form>
+  <p class="auth-note">Accounts are stored only in this browser. Connect a server before sharing IAHC with other students.</p>
+ </div>
+</div>
+
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">I</div><div><strong>IAHC</strong><small>PYQ · Notes · Flashcards</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-view="questions"><span class="ico">☷</span>Question Bank</button>
+    <button data-view="add"><span class="ico">＋</span>Add a Question</button>
+    <button data-view="papers"><span class="ico">▤</span>PYQ Papers</button>
+    <button data-view="chapters"><span class="ico">◈</span>Chapter PYQs</button>
+    <button data-view="flashcards"><span class="ico">▣</span>Flashcards</button>
+  </nav>
+  <div class="nav-label">SUBJECTS</div>
+  <nav class="nav" id="subjectNav"></nav>
+  <div class="sidebar-note"><b>🔒 Private workspace</b>Your questions are saved in this browser on this device. Export a backup regularly.</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center"><button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div class="crumb">My Workspace / <span id="crumbName">Dashboard</span></div></div>
+    <div class="top-actions"><label for="boardSelect" style="color:var(--muted);font-size:12px;font-weight:700">BOARD</label><select id="boardSelect" class="field" style="width:auto;min-width:105px;padding:8px 28px 8px 10px" aria-label="Select board"><option value="HSC">HSC · Class 12</option><option value="SSC">SSC · Class 10</option></select><span class="private-pill">● PRIVATE</span><div class="avatar" id="avatar">S</div><button class="secondary" id="logoutBtn" type="button" style="padding:6px 10px;font-size:12px">Log out</button></div>
+  </header>
+
+  <div class="content">
+    <section class="view active" id="dashboard">
+      <div class="welcome"><div><div class="eyebrow">MAHARASHTRA STATE BOARD · HSC AND SSC</div><h1>Your study space, organised.</h1><p>Collect previous-year questions, keep solutions together and revise chapter by chapter.</p></div><button class="primary" onclick="showView('add')">＋ Add question</button></div>
+      <p class="hint">You are viewing <strong id="boardWorkspaceLabel">HSC · Class 12</strong>. Switch boards from the top-right selector; each board has its own questions, papers and flashcards.</p>
+      <div class="stats" id="boardStats"></div>
+      <div class="section-head"><h2>Your subjects</h2><span>Choose a subject to browse its PYQs</span></div>
+      <div class="subject-grid" id="boardSubjectCards"></div>
+
+      <div class="section-head"><h2>Recently added</h2><span>Latest entries</span></div>
+      <div class="panel"><div id="recentList" class="question-list"><div class="empty"><b>No questions added yet</b>Start by adding your first PYQ.</div></div></div>
+      <div class="section-head"><h2>Backup & portability</h2><span>Protect your collection</span></div>
+      <div class="panel"><p style="color:var(--muted);margin-top:0">Export your question bank as a JSON backup. You can import it later on this or another browser. Uploaded papers are not included, so keep the original files.</p><button class="secondary" onclick="exportBackup()">↓ Export backup</button> <label class="secondary" style="display:inline-block;cursor:pointer">↑ Import backup<input id="importFile" type="file" accept=".json,application/json" class="hidden"></label></div>
+    </section>
+
+    <section class="view" id="questions">
+      <div class="welcome"><div><div class="eyebrow">YOUR COLLECTION</div><h1>Question Bank</h1><p>Search and filter your saved previous-year questions.</p></div><button class="primary" onclick="showView('add')">＋ Add question</button></div>
+      <div class="panel"><div class="toolbar"><input class="field" id="searchBox" placeholder="Search question or chapter…" oninput="renderQuestions()"><select class="field" id="subjectFilter" onchange="renderQuestions()"><option value="">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select><select class="field" id="yearFilter" onchange="renderQuestions()"><option value="">All years</option></select></div><div id="questionList" class="question-list"></div></div>
+    </section>
+
+    <section class="view" id="add">
+      <div class="welcome"><div><div class="eyebrow">BUILD YOUR COLLECTION</div><h1>Add a PYQ</h1><p>Save the question details and its solution in one place.</p></div></div>
+      <div class="panel">
+        <form id="questionForm"><div class="form-grid">
+          <div class="form-row"><label for="qSubject">Subject *</label><select class="field" id="qSubject" required><option value="">Choose subject</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select></div>
+          <div class="form-row"><label for="qYear">Exam year *</label><input class="field" id="qYear" type="number" min="2000" max="2100" placeholder="e.g. 2025" required></div>
+          <div class="form-row"><label for="qChapter">Chapter *</label><input class="field" id="qChapter" list="chapterList" placeholder="e.g. Halogen Derivatives" required></div>
+          <div class="form-row"><label for="qMarks">Marks</label><input class="field" id="qMarks" type="number" min="1" max="100" placeholder="e.g. 3"></div>
+          <div class="form-row full"><label for="qText">Question *</label><textarea class="field" id="qText" placeholder="Type or paste the complete question…" required></textarea></div>
+          <div class="form-row full"><label for="qAnswer">Answer / solution</label><textarea class="field" id="qAnswer" placeholder="Add your answer or explanation (optional)…"></textarea></div>
+          <div class="form-row"><label for="qType">Question type</label><select class="field" id="qType"><option>Short answer</option><option>Long answer</option><option>Numerical</option><option>MCQ</option><option>Derivation / Proof</option><option>Reaction</option></select></div>
+          <div class="form-row"><label for="qImportant">Revision marker</label><select class="field" id="qImportant"><option value="normal">Regular</option><option value="important">Important / repeated</option></select></div>
+        </div><div class="form-actions"><button class="primary" type="submit">Save question</button><button class="secondary" type="reset">Clear form</button></div></form>
+        <p class="hint">Tip: Use one question per entry so you can search and revise them easily.</p>
+      </div>
+    </section>
+
+    <section class="view" id="papers">
+      <div class="welcome"><div><div class="eyebrow">REFERENCE LIBRARY</div><h1>PYQ Paper Library</h1><p>Upload and organise previous-year papers by subject and exam year.</p></div></div>
+      <div class="panel"><form id="paperForm"><div class="form-grid">
+        <div class="form-row"><label for="paperSubject">Subject *</label><select class="field" id="paperSubject" required><option value="">Choose subject</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select></div>
+        <div class="form-row"><label for="paperYear">Exam year *</label><input class="field" id="paperYear" type="number" min="2000" max="2100" placeholder="e.g. 2025" required></div>
+        <div class="form-row"><label for="paperSession">Session / paper</label><input class="field" id="paperSession" placeholder="e.g. February Board Exam"></div>
+        <div class="form-row"><label for="paperChapter">Chapter (optional)</label><input class="field" id="paperChapter" list="chapterList" placeholder="e.g. Amines"></div>
+        <div class="form-row"><label for="paperFile">Select PDF or image *</label><input class="field" id="paperFile" type="file" accept="application/pdf,.pdf,image/*" required></div>
+      </div><div class="form-actions"><button class="primary" type="submit">＋ Save paper</button></div></form>
+      <p class="hint">Files are saved in this browser using IndexedDB. They are not uploaded to a server or synced to another device. Keep your original files as backup.</p></div>
+      <div class="section-head"><h2>Uploaded papers</h2><span id="paperCount">0 files</span></div><div class="panel"><div class="toolbar"><select class="field" id="paperFilterSubject" onchange="renderPapers()"><option value="">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select><select class="field" id="paperFilterYear" onchange="renderPapers()"><option value="">All years</option></select><input class="field" id="paperSearch" placeholder="Search paper…" oninput="renderPapers()"></div><div class="paper-list" id="paperList"><div class="empty"><b>No papers uploaded</b>Choose a PDF or image above to start your library.</div></div></div>
+    </section>
+
+    <section class="view" id="flashcards">
+      <div class="welcome"><div><div class="eyebrow">ACTIVE RECALL · <span id="flashBoardLabel">HSC</span></div><h1>Chapter-wise Flashcards</h1><p>Flip a card, test your memory and track what needs revision.</p></div></div>
+      <div class="panel"><div class="flash-toolbar"><select class="field" id="flashSubject" onchange="updateFlashChapters()"><option>Physics</option><option selected>Chemistry</option><option>Mathematics</option><option>Biology</option></select><select class="field" id="flashChapter" onchange="renderFlashcards()"><option value="">All chapters</option></select><select class="field" id="flashStatus" onchange="renderFlashcards()"><option value="">All cards</option><option value="new">Not reviewed</option><option value="known">Known</option><option value="revise">Need revision</option></select></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="flashSummary">0 cards</strong><span id="flashProgressText" style="color:var(--muted);font-size:12px">0 known</span></div><div class="progress-track"><div class="progress-fill" id="flashProgress"></div></div><div id="flashList" class="flash-grid"></div></div>
+      <div class="section-head"><h2>Create a flashcard</h2><span>Your cards stay separate from PYQs</span></div><div class="panel"><form id="flashForm"><div class="form-grid">
+        <div class="form-row"><label for="newFlashSubject">Subject *</label><select class="field" id="newFlashSubject" required><option>Physics</option><option selected>Chemistry</option><option>Mathematics</option><option>Biology</option></select></div>
+        <div class="form-row"><label for="newFlashChapter">Chapter *</label><input class="field" id="newFlashChapter" list="chapterList" placeholder="e.g. Amines" required></div>
+        <div class="form-row full"><label for="newFlashFront">Question / prompt *</label><textarea class="field" id="newFlashFront" required placeholder="Write the question…"></textarea></div>
+        <div class="form-row full"><label for="newFlashBack">Answer *</label><textarea class="field" id="newFlashBack" required placeholder="Write the answer…"></textarea></div>
+      </div><div class="form-actions"><button class="primary" type="submit">＋ Add flashcard</button></div></form>
+      <div class="form-actions"><button class="secondary" onclick="exportFlashcards()">↓ Export flashcards</button><label class="secondary" style="display:inline-block;cursor:pointer">↑ Import flashcards<input id="flashImport" type="file" accept=".json,application/json" class="hidden"></label></div></div>
+    </section>
+    <section class="view" id="chapters">
+      <div class="welcome"><div><div class="eyebrow">CHAPTER-WISE</div><h1>Chapter PYQs</h1><p>Download every saved question of a chapter as a PDF, or get the chapter files you uploaded.</p></div></div>
+      <div class="panel"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:15px"><select class="field" id="chSubject" style="flex:1;min-width:200px" onchange="renderChapters()"></select><label style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px"><input type="checkbox" id="chSolutions" checked> Include solutions</label></div>
+      <div class="chapter-grid" id="chapterGrid"></div></div>
+    </section>
+  </div>
+</main>
+</div>
+<div class="paper-viewer" id="paperViewer" role="dialog" aria-modal="true" aria-label="Question paper viewer">
+  <div class="paper-viewer-bar"><div class="paper-viewer-title" id="paperViewerTitle">Question paper</div><button class="secondary" id="closePaperViewer" type="button">✕ Close</button></div>
+  <div class="paper-viewer-body" id="paperViewerBody"></div>
+</div>
+<datalist id="chapterList"></datalist>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='myHscPyqHub_questions_v1';
+const BOARD_KEY='iahc_active_board_v1';
+let activeBoard=localStorage.getItem(BOARD_KEY)==='SSC'?'SSC':'HSC';
+let questions=[];
+try{questions=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(questions))questions=[];}catch(e){questions=[];}
+questions=questions.map(q=>({...q,board:q.board==='SSC'?'SSC':'HSC'}));
+localStorage.setItem(KEY,JSON.stringify(questions));
+const $=id=>document.getElementById(id);
+$('boardSelect').value=activeBoard;
+$('boardSelect').addEventListener('change',e=>{activeBoard=e.target.value;localStorage.setItem(BOARD_KEY,activeBoard);refreshBoardView();});
+function currentQuestions(){return questions.filter(q=>(q.board||'HSC')===activeBoard);}
+const BOARD_SUBJECTS={
+ HSC:['Physics','Chemistry','Mathematics','Biology','English','Economics','Book-Keeping & Accountancy','Organisation of Commerce & Management','History','Political Science'],
+ SSC:['English','Marathi','Hindi','Mathematics Part I (Algebra)','Mathematics Part II (Geometry)','Science & Technology Part I','Science & Technology Part II','History and Political Science','Geography']
+};
+function boardSubjects(){return BOARD_SUBJECTS[activeBoard];}
+function setSubjectOptions(id,mode='all'){const el=$(id);if(!el)return;const previous=el.value;const items=boardSubjects();const first=mode==='choose'?'<option value="">Choose subject</option>':mode==='all'?'<option value="">All subjects</option>':'';el.innerHTML=first+items.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');el.value=items.includes(previous)?previous:(mode==='choose'?'':mode==='all'?'':items[0]);}
+function renderBoardControls(){
+ ['qSubject','paperSubject'].forEach(id=>setSubjectOptions(id,'choose'));
+ ['subjectFilter','paperFilterSubject'].forEach(id=>setSubjectOptions(id,'all'));
+ ['flashSubject','newFlashSubject','chSubject'].forEach(id=>setSubjectOptions(id,'none'));
+ const nav=$('subjectNav');nav.innerHTML='';boardSubjects().forEach(subject=>{const b=document.createElement('button');b.dataset.subject=subject;const icon=subject.includes('Mathematics')?'∑':subject.includes('Science')?'⚛':subject==='Chemistry'?'⚗':subject==='Biology'?'🧬':subject==='Physics'?'⚛':'▤';b.innerHTML=`<span class="ico">${icon}</span>${escapeHtml(subject)}`;b.addEventListener('click',()=>filterSubject(subject));nav.append(b);});
+}
+function renderBoardDashboard(){
+ const stats=$('boardStats'),cards=$('boardSubjectCards');stats.innerHTML='';cards.innerHTML='';
+ const qs=currentQuestions(),total=qs.length,imp=qs.filter(q=>q.important==='important').length,fc=currentFlashcards().length;
+ [['Total questions',total,'☷',`Saved in ${activeBoard} question bank`],['Important',imp,'★','Marked for revision'],['Flashcards',fc,'▣',`In ${activeBoard} decks`],['Subjects',boardSubjects().length,'▤',activeBoard==='HSC'?'Class 12':'Class 10']].forEach(([l,v,i,n])=>{const d=document.createElement('div');d.className='stat';d.innerHTML=`<div class="stat-top"><span>${l}</span><span class="stat-icon">${i}</span></div><strong>${v}</strong><small>${n}</small>`;stats.append(d);});
+ boardSubjects().forEach(subject=>{const count=qs.filter(q=>q.subject===subject).length;
+ const card=document.createElement('div');card.className='subject-card';card.innerHTML=`<div class="subject-head"><div class="subject-icon">${subject.includes('Mathematics')?'∑':subject.includes('Science')?'⚛':subject==='Chemistry'?'⚗':subject==='Biology'?'🧬':subject==='Physics'?'⚛':'▤'}</div><span>↗</span></div><h3>${escapeHtml(subject)}</h3><p>${activeBoard==='HSC'?'Class 12 board subject':'Class 10 board subject'}</p><div class="subject-count">${count} questions →</div>`;card.addEventListener('click',()=>filterSubject(subject));cards.append(card);
+ });
+}
+function refreshBoardView(){ fillChapterList();renderChapters(); $('crumbName').textContent=activeBoard+' Workspace'; $('boardWorkspaceLabel').textContent=activeBoard+(activeBoard==='HSC'?' · Class 12':' · Class 10'); renderBoardControls(); renderBoardDashboard(); updateDashboard(); populateYears(); renderQuestions(); updateFlashChapters(); renderPapers(); $('flashBoardLabel').textContent=activeBoard; }
+function canonChapter(subject,name){const n=name.trim().replace(/\s+/g,' ');const hit=[...questions,...flashcards].find(x=>x.board===activeBoard&&x.subject===subject&&String(x.chapter).toLowerCase()===n.toLowerCase());return hit?hit.chapter:n;}
+function fillChapterList(){const set=new Set([...questions,...flashcards].filter(x=>x.board===activeBoard).map(x=>x.chapter));$('chapterList').innerHTML=[...set].sort().map(c=>`<option value="${escapeHtml(c)}">`).join('');}
+function persist(){localStorage.setItem(KEY,JSON.stringify(questions));updateDashboard();}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('crumbName').textContent=({dashboard:'Dashboard',questions:'Question Bank',add:'Add a Question',papers:'PYQ Papers',flashcards:'Flashcards',chapters:'Chapter PYQs'})[id]||id;$('sidebar').classList.remove('open');if(id==='questions')renderQuestions();if(id==='flashcards')renderFlashcards();if(id==='papers')renderPapers();if(id==='chapters')renderChapters();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-subject]').forEach(b=>b.addEventListener('click',()=>filterSubject(b.dataset.subject)));
+function filterSubject(s){showView('questions');$('subjectFilter').value=s;renderQuestions();}
+function updateDashboard(){
+ renderBoardDashboard();
+ const recent=[...currentQuestions()].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,3);
+ renderListInto($('recentList'),recent,false);
+}
+
+function renderListInto(target,items,allowDelete=true){
+ target.innerHTML='';
+ if(!items.length){target.innerHTML='<div class="empty"><b>No questions found</b>Add a question or change your filters.</div>';return;}
+ items.forEach(q=>{
+  const card=document.createElement('article');card.className='question';
+  const meta=document.createElement('div');meta.className='q-meta';
+  [q.subject,q.chapter,String(q.year),q.marks?q.marks+' marks':'Marks not set',q.type].forEach(v=>{const tag=document.createElement('span');tag.className='tag';tag.textContent=v;meta.append(tag);});
+  if(q.important==='important'){const tag=document.createElement('span');tag.className='tag gold';tag.textContent='★ Important';meta.append(tag);}
+  const title=document.createElement('h3');title.textContent=q.text;
+  const actions=document.createElement('div');actions.className='q-actions';
+  const answerBtn=document.createElement('button');answerBtn.className='secondary';answerBtn.textContent='Show solution';const answer=document.createElement('div');answer.className='answer';answer.textContent=q.answer||'No solution has been added yet.';answerBtn.onclick=()=>{answer.classList.toggle('show');answerBtn.textContent=answer.classList.contains('show')?'Hide solution':'Show solution';};
+  actions.append(answerBtn);
+  if(allowDelete){const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this question from your browser?')){questions=questions.filter(x=>x.id!==q.id);persist();renderQuestions();notify('Question deleted');}};actions.append(del);}
+  card.append(meta,title,actions,answer);target.append(card);
+ });
+}
+function renderQuestions(){
+ const search=$('searchBox').value.toLowerCase(),subject=$('subjectFilter').value,year=$('yearFilter').value;
+ const filtered=currentQuestions().filter(q=>(!subject||q.subject===subject)&&(!year||String(q.year)===year)&&(`${q.text} ${q.chapter} ${q.answer||''}`.toLowerCase().includes(search)));
+ renderListInto($('questionList'),filtered);
+}
+$('questionForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const q={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),board:activeBoard,subject:$('qSubject').value,year:Number($('qYear').value),chapter:canonChapter($('qSubject').value,$('qChapter').value),marks:$('qMarks').value,type:$('qType').value,important:$('qImportant').value,text:$('qText').value.trim(),answer:$('qAnswer').value.trim(),created:Date.now()};
+ questions.push(q);persist();e.target.reset();fillChapterList();notify('Question saved to this browser');showView('questions');
+});
+function exportBackup(){
+ const blob=new Blob([JSON.stringify({app:'IAHC Question Bank',version:2,board:activeBoard,exportedAt:new Date().toISOString(),questions:currentQuestions()},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeBoard.toLowerCase()+'-pyq-backup.json';a.click();URL.revokeObjectURL(url);notify('Backup exported');
+}
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  const incoming=Array.isArray(data)?data:data.questions;
+  if(!Array.isArray(incoming))throw Error('Missing questions array');
+  const valid=incoming.filter(q=>q&&typeof q==='object'&&typeof q.subject==='string'&&typeof q.chapter==='string'&&typeof q.text==='string'&&q.text.trim());
+  if(!valid.length)throw Error('No valid question records found');
+  if(!confirm(`Found ${valid.length} valid questions. Import them into your current collection? Existing questions will be kept.`))return;
+  const seen=new Set(questions.map(q=>String(q.id)));
+  const additions=valid.map((q,i)=>{let id=String(q.id||`import-${Date.now()}-${i}`);if(seen.has(id))id=`${id}-${Date.now()}-${i}`;seen.add(id);return {...q,id,board:q.board==='SSC'?'SSC':q.board==='HSC'?'HSC':activeBoard,created:Number(q.created)||Date.now()};});
+  questions.push(...additions);persist();renderQuestions();notify(`${additions.length} questions imported`);
+ }catch(err){alert('Import failed: this JSON does not contain a valid question array. Choose a question JSON file or an HSC PYQ Hub backup.');}
+ e.target.value='';
+});
+
+$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+function populateYears(){const years=[...new Set(currentQuestions().map(q=>String(q.year)))].sort((a,b)=>b-a);$('yearFilter').innerHTML='<option value="">All years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');}
+const originalUpdate=updateDashboard;updateDashboard=function(){originalUpdate();populateYears();};
+
+// ---------------- FLASHCARDS ----------------
+const FLASH_KEY='myHscPyqHub_flashcards_v1';
+let flashcards=[];
+try{flashcards=JSON.parse(localStorage.getItem(FLASH_KEY)||'[]');if(!Array.isArray(flashcards))flashcards=[];}catch(e){flashcards=[];}
+flashcards=flashcards.map(c=>({...c,board:c.board==='SSC'?'SSC':'HSC'}));localStorage.setItem(FLASH_KEY,JSON.stringify(flashcards));
+function currentFlashcards(){return flashcards.filter(c=>(c.board||'HSC')===activeBoard);}
+const starterCards=[
+['Chemistry','Alcohols, Phenols and Ethers','What is the Kolbe reaction?','Sodium phenoxide + CO₂; acidification gives salicylic acid.'],
+['Chemistry','Alcohols, Phenols and Ethers','What is the Reimer–Tiemann reaction?','Phenol + CHCl₃ + NaOH gives salicylaldehyde after acidification.'],
+['Chemistry','Alcohols, Phenols and Ethers','What is Williamson ether synthesis?','Sodium alkoxide + primary alkyl halide → ether.'],
+['Chemistry','Alcohols, Phenols and Ethers','Why is phenol acidic?','The phenoxide ion is stabilised by resonance.'],
+['Chemistry','Alcohols, Phenols and Ethers','What does phenol give with zinc dust?','Benzene.'],
+['Chemistry','Alcohols, Phenols and Ethers','What are the products of the cumene process?','Phenol and acetone.'],
+['Chemistry','Alcohols, Phenols and Ethers','What does anisole give with Br₂ in acetic acid?','o- and p-bromoanisole; para is major.'],
+['Chemistry','Alcohols, Phenols and Ethers','What forms by ethanol dehydration at 443 K?','Ethene, using concentrated H₂SO₄.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids',"What does Tollens' reagent detect?",'Aldehydes; a silver mirror is formed.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids',"What is Fehling's test result for aliphatic aldehydes?",'A brick-red Cu₂O precipitate forms.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids','What is the aldol reaction?','Carbonyl compounds with α-H form β-hydroxy carbonyl compounds in dilute base.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids','What is the Cannizzaro reaction?','Aldehydes without α-H disproportionate in concentrated alkali.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids','What is Clemmensen reduction?','C=O → CH₂ using Zn(Hg) and concentrated HCl.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids','What is Wolff–Kishner reduction?','C=O → CH₂ using NH₂NH₂ and KOH on heating.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids','Which compounds give the iodoform test?','Methyl ketones and ethanal give yellow CHI₃ precipitate.'],
+['Chemistry','Aldehydes, Ketones and Carboxylic Acids','Why are carboxylic acids acidic?','Their carboxylate ions are stabilised by resonance.'],
+['Chemistry','Amines','How are amines classified?','Primary: RNH₂; secondary: R₂NH; tertiary: R₃N.'],
+['Chemistry','Amines','Why is aniline less basic than ammonia?','Its nitrogen lone pair is delocalised into the benzene ring.'],
+['Chemistry','Amines','What is the carbylamine reaction?','Primary amine + CHCl₃ + alcoholic KOH gives an isocyanide.'],
+['Chemistry','Amines','What are diazotisation conditions for aniline?','NaNO₂ + HCl at 273–278 K.'],
+['Chemistry','Amines','What is the product of aniline diazotisation?','Benzene diazonium chloride.']
+];
+if(!flashcards.some(c=>(c.board||'HSC')==='HSC')){flashcards.push(...starterCards.map((c,i)=>({id:'starter-'+(i+1),board:'HSC',subject:c[0],chapter:c[1],front:c[2],back:c[3],status:'new',created:Date.now()+i})));localStorage.setItem(FLASH_KEY,JSON.stringify(flashcards));}
+function saveFlashcards(){localStorage.setItem(FLASH_KEY,JSON.stringify(flashcards));}
+function updateFlashChapters(){const subject=$('flashSubject').value;const chapters=[...new Set(currentFlashcards().filter(c=>c.subject===subject).map(c=>c.chapter))].sort();$('flashChapter').innerHTML='<option value="">All chapters</option>'+chapters.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');renderFlashcards();}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const flippedIds=new Set();
+function renderFlashcards(){if(!$('flashList'))return;const subject=$('flashSubject').value,chapter=$('flashChapter').value,status=$('flashStatus').value;const list=currentFlashcards().filter(c=>c.subject===subject&&(!chapter||c.chapter===chapter)&&(!status||c.status===status));const known=currentFlashcards().filter(c=>c.subject===subject&&(!chapter||c.chapter===chapter)&&c.status==='known').length;const total=currentFlashcards().filter(c=>c.subject===subject&&(!chapter||c.chapter===chapter)).length;$('flashSummary').textContent=`${list.length} cards shown · ${total} total`; $('flashProgressText').textContent=`${known} of ${total} known`;$('flashProgress').style.width=total?`${known/total*100}%`:'0%';$('flashList').innerHTML='';if(!list.length){$('flashList').innerHTML='<div class="empty" style="grid-column:1/-1"><b>No flashcards here yet</b>Add a card below or choose another subject or chapter.</div>';return;}list.forEach(c=>{const card=document.createElement('article');card.className='flash-card';card.tabIndex=0;card.innerHTML=`<div><div class="face-label">QUESTION · ${escapeHtml(c.chapter)}</div><h3>${escapeHtml(c.front)}</h3><div class="flip-hint">Tap card to reveal answer</div></div>`;let flipped=false;const flip=()=>{flipped=!flipped;flipped?flippedIds.add(c.id):flippedIds.delete(c.id);card.classList.toggle('flipped',flipped);card.innerHTML=flipped?`<div><div class="face-label">ANSWER</div><h3>${escapeHtml(c.back)}</h3><div class="flip-hint">Tap to see question again</div></div>`:`<div><div class="face-label">QUESTION · ${escapeHtml(c.chapter)}</div><h3>${escapeHtml(c.front)}</h3><div class="flip-hint">Tap card to reveal answer</div></div>`;card.append(actions);};card.onclick=flip;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};const actions=document.createElement('div');actions.className='flash-actions';actions.onclick=e=>e.stopPropagation();const knownBtn=document.createElement('button');knownBtn.className='secondary';knownBtn.textContent='✓ Known';knownBtn.onclick=()=>setFlashStatus(c.id,'known');const reviseBtn=document.createElement('button');reviseBtn.className='secondary';reviseBtn.textContent='↻ Revise';reviseBtn.onclick=()=>setFlashStatus(c.id,'revise');const resetBtn=document.createElement('button');resetBtn.className='secondary';resetBtn.textContent='Reset';resetBtn.onclick=()=>setFlashStatus(c.id,'new');actions.append(knownBtn,reviseBtn,resetBtn);card.append(actions);$('flashList').append(card);if(flippedIds.has(c.id))flip();});}
+function setFlashStatus(id,status){const c=flashcards.find(x=>x.id===id);if(c){c.status=status;saveFlashcards();renderFlashcards();notify(status==='known'?'Marked as known':status==='revise'?'Added to revision':'Review status reset');}}
+$('flashForm').addEventListener('submit',e=>{e.preventDefault();flashcards.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),board:activeBoard,subject:$('newFlashSubject').value,chapter:canonChapter($('newFlashSubject').value,$('newFlashChapter').value),front:$('newFlashFront').value.trim(),back:$('newFlashBack').value.trim(),status:'new',created:Date.now()});saveFlashcards();e.target.reset();$('flashSubject').value=$('newFlashSubject').value;updateFlashChapters();notify('Flashcard added');});
+function exportFlashcards(){const blob=new Blob([JSON.stringify({app:'IAHC Flashcards',version:2,board:activeBoard,flashcards:currentFlashcards()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeBoard.toLowerCase()+'-flashcards-backup.json';a.click();URL.revokeObjectURL(url);}
+$('flashImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.flashcards;if(!Array.isArray(incoming))throw Error('Invalid file');flashcards.push(...incoming.map(c=>({...c,board:c.board==='SSC'?'SSC':c.board==='HSC'?'HSC':activeBoard,id:c.id||String(Date.now()+Math.random()),status:['known','revise'].includes(c.status)?c.status:'new'})));saveFlashcards();updateFlashChapters();notify('Flashcards imported');}catch(err){alert('Could not import this flashcard JSON file.');}e.target.value='';});
+
+// ---------------- IN-APP PAPER VIEWER ----------------
+let activePaperUrl=null;
+function closePaperViewer(){
+  $('paperViewer').classList.remove('open');
+  $('paperViewerBody').replaceChildren();
+  if(activePaperUrl){URL.revokeObjectURL(activePaperUrl);activePaperUrl=null;}
+}
+function showPaperInViewer(paper){
+  closePaperViewer();
+  const blob=paper.blob instanceof Blob ? paper.blob : new Blob([paper.blob],{type:paper.type||'application/octet-stream'});
+  activePaperUrl=URL.createObjectURL(blob);
+  $('paperViewerTitle').textContent=paper.name||'Question paper';
+  const body=$('paperViewerBody');
+  if((paper.type||'').startsWith('image/')){
+    const img=document.createElement('img');img.alt=paper.name||'Uploaded question paper';img.src=activePaperUrl;body.append(img);
+  }else{
+    const frame=document.createElement('iframe');frame.title=paper.name||'PDF question paper';frame.src=activePaperUrl;body.append(frame);
+  }
+  $('paperViewer').classList.add('open');
+}
+$('closePaperViewer').addEventListener('click',closePaperViewer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('paperViewer').classList.contains('open'))closePaperViewer();});
+
+// ---------------- PAPER STORAGE (IndexedDB) ----------------
+const PAPER_DB='myHscPyqHub_papers_db',PAPER_STORE='papers';let paperDb=null;
+function openPaperDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PAPER_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(PAPER_STORE))db.createObjectStore(PAPER_STORE,{keyPath:'id'});};req.onsuccess=()=>{paperDb=req.result;resolve(paperDb);};req.onerror=()=>reject(req.error);});}
+async function paperTx(mode,fn){const db=paperDb||await openPaperDb();return new Promise((resolve,reject)=>{const tx=db.transaction(PAPER_STORE,mode),store=tx.objectStore(PAPER_STORE);let result;try{result=fn(store);}catch(e){reject(e);return;}tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);});}
+$('paperForm').addEventListener('submit',async e=>{e.preventDefault();const file=$('paperFile').files[0];if(!file)return;const isPdf=file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf');if(!isPdf&&!file.type.startsWith('image/')){alert('Please select a PDF or image file.');return;}try{const paper={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),board:activeBoard,subject:$('paperSubject').value,year:Number($('paperYear').value),session:$('paperSession').value.trim(),chapter:canonChapter($('paperSubject').value,$('paperChapter').value),name:file.name,type:file.type|| (isPdf?'application/pdf':'image/*'),size:file.size,blob:file,added:Date.now()};await paperTx('readwrite',store=>store.put(paper));e.target.reset();await renderPapers();notify('Paper saved in this browser');}catch(err){alert('Could not save the file. Browser storage may be full or unavailable.');}});
+async function getAllPapers(){const db=paperDb||await openPaperDb();return new Promise((resolve,reject)=>{const req=db.transaction(PAPER_STORE,'readonly').objectStore(PAPER_STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});}
+async function renderPapers(){if(!$('paperList'))return;try{const all=(await getAllPapers()).filter(p=>(p.board||'HSC')===activeBoard);const subject=$('paperFilterSubject').value,year=$('paperFilterYear').value,search=$('paperSearch').value.toLowerCase();const years=[...new Set(all.map(p=>String(p.year)))].sort((a,b)=>b-a);const prev=$('paperFilterYear').value;$('paperFilterYear').innerHTML='<option value="">All years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');$('paperFilterYear').value=years.includes(prev)?prev:'';const list=all.filter(p=>(!subject||p.subject===subject)&&(!$('paperFilterYear').value||String(p.year)===$('paperFilterYear').value)&&(`${p.name} ${p.session} ${p.subject}`.toLowerCase().includes(search))).sort((a,b)=>b.added-a.added);$('paperCount').textContent=`${all.length} file${all.length===1?'':'s'}`;$('paperList').innerHTML='';if(!list.length){$('paperList').innerHTML='<div class="empty"><b>No matching papers</b>Upload a paper or change your filters.</div>';return;}list.forEach(p=>{const item=document.createElement('div');item.className='paper-item';const meta=document.createElement('div');meta.className='paper-meta';const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('small');small.textContent=`${p.subject}${p.chapter?' · '+p.chapter:''} · ${p.year}${p.session?' · '+p.session:''} · ${(p.size/1024/1024).toFixed(2)} MB`;meta.append(strong,small);const actions=document.createElement('div');actions.className='paper-actions';const open=document.createElement('button');open.className='secondary';open.textContent='Open';open.onclick=async()=>{
+  try{
+    const db=paperDb||await openPaperDb();
+    const saved=await new Promise((resolve,reject)=>{const req=db.transaction(PAPER_STORE,'readonly').objectStore(PAPER_STORE).get(p.id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    if(!saved||!saved.blob){notify('This saved file could not be found. Please upload it again.');return;}
+    showPaperInViewer(saved);
+  }catch(err){notify('Could not open this paper. Please try again.');}
+};const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=async()=>{if(confirm(`Delete ${p.name} from your paper library?`)){await paperTx('readwrite',store=>store.delete(p.id));renderPapers();notify('Paper deleted');}};const dl=document.createElement('button');dl.className='secondary';dl.textContent='Download';dl.onclick=()=>downloadPaper(p.id);actions.append(open,dl,del);item.append(meta,actions);$('paperList').append(item);});}catch(err){$('paperList').innerHTML='<div class="empty"><b>Paper storage unavailable</b>Try a modern browser with IndexedDB enabled.</div>';}}
+
+$('boardWorkspaceLabel').textContent=activeBoard+(activeBoard==='HSC'?' · Class 12':' · Class 10');$('flashBoardLabel').textContent=activeBoard;renderBoardControls();updateDashboard();updateFlashChapters();renderPapers();fillChapterList();
+
+// ---------------- LOGIN ----------------
+const USERS_KEY='iahc_users_v1',SESSION_KEY='iahc_session_v1';let authMode='login';
+function getUsers(){try{const u=JSON.parse(localStorage.getItem(USERS_KEY)||'{}');return u&&typeof u==='object'&&!Array.isArray(u)?u:{};}catch(e){return {};}}
+async function hashPw(pw,salt){const data=salt+':'+pw;if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}let h=5381;for(const ch of data)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return 'x'+h.toString(16);}
+function setAuthMode(m){authMode=m;const signup=m==='signup';$('authScreen').classList.toggle('login-mode',!signup);$('tabLogin').classList.toggle('active',!signup);$('tabSignup').classList.toggle('active',signup);$('authTitle').textContent=signup?'Create your account':'Welcome back';$('authSub').textContent=signup?'Save PYQs, notes and flashcards in one place.':'Log in to continue your revision.';$('authSubmit').textContent=signup?'Create account':'Log in';$('authPass').autocomplete=signup?'new-password':'current-password';$('authError').textContent='';}
+function enterApp(user){document.body.classList.remove('locked');const label=user.name||user.email;$('avatar').textContent=label[0].toUpperCase();$('avatar').title=label;}
+$('tabLogin').addEventListener('click',()=>setAuthMode('login'));$('tabSignup').addEventListener('click',()=>setAuthMode('signup'));
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('authError');err.textContent='';
+ const email=$('authEmail').value.trim().toLowerCase(),pw=$('authPass').value,name=$('authName').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Enter a valid email address.';return;}
+ if(pw.length<6){err.textContent='Password must be at least 6 characters.';return;}
+ const users=getUsers();
+ if(authMode==='signup'){
+  if(!name){err.textContent='Enter your name.';return;}
+  if(users[email]){err.textContent='This email already has an account. Log in instead.';return;}
+  const salt=String(Math.random()).slice(2)+Date.now();users[email]={name,salt,hash:await hashPw(pw,salt)};
+  try{localStorage.setItem(USERS_KEY,JSON.stringify(users));}catch(x){err.textContent='Could not save your account. Browser storage is unavailable.';return;}
+ }else{
+  const u=users[email];if(!u||u.hash!==await hashPw(pw,u.salt)){err.textContent='Email or password is incorrect.';return;}
+ }
+ localStorage.setItem(SESSION_KEY,email);e.target.reset();enterApp({...users[email],email});showView('dashboard');
+});
+$('logoutBtn').addEventListener('click',()=>{localStorage.removeItem(SESSION_KEY);document.body.classList.add('locked');setAuthMode('login');});
+(function(){const email=localStorage.getItem(SESSION_KEY),u=email&&getUsers()[email];if(u)enterApp({...u,email});})();
+
+// ---------------- CHAPTER PYQs ----------------
+function printChapter(subject,chapter){
+ const list=currentQuestions().filter(q=>q.subject===subject&&q.chapter===chapter).sort((a,b)=>b.year-a.year),sol=$('chSolutions').checked;
+ const w=window.open('','_blank');if(!w){notify('Allow pop-ups, then try again');return;}
+ const body=list.map((q,i)=>`<div class="q"><div class="m">Q${i+1} · ${q.year}${q.marks?' · '+escapeHtml(q.marks)+' marks':''} · ${escapeHtml(q.type||'')}</div><p>${escapeHtml(q.text)}</p>${sol?`<div class="a"><b>Solution</b><p>${escapeHtml(q.answer||'Not added yet.')}</p></div>`:''}</div>`).join('');
+ w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(subject)} - ${escapeHtml(chapter)} PYQs</title><style>body{font:14px/1.55 Georgia,serif;max-width:760px;margin:30px auto;padding:0 20px;color:#111}h1{font-size:22px;margin:0}.sub{color:#555;margin:2px 0 20px;border-bottom:2px solid #5b3fd6;padding-bottom:10px}.q{margin:0 0 16px;page-break-inside:avoid}.m{font:600 11px sans-serif;color:#5b3fd6}.q p{white-space:pre-wrap;margin:3px 0}.a{background:#f3f0ff;padding:6px 10px;border-radius:6px;margin-top:6px}.a p{margin:2px 0}</style></head><body><h1>${escapeHtml(chapter)}</h1><div class="sub">IAHC · ${activeBoard} · ${escapeHtml(subject)} · ${list.length} previous-year question${list.length===1?'':'s'}</div>${body}</body></html>`);
+ w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
+async function downloadPaper(id){
+ try{const db=paperDb||await openPaperDb();const p=await new Promise((res,rej)=>{const r=db.transaction(PAPER_STORE,'readonly').objectStore(PAPER_STORE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+ if(!p||!p.blob){notify('File not found. Please upload it again.');return;}
+ const url=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=url;a.download=p.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ catch(e){notify('Could not download this file.');}
+}
+async function renderChapters(){
+ const subject=$('chSubject').value,grid=$('chapterGrid');if(!grid||!subject)return;
+ let papers=[];try{papers=(await getAllPapers()).filter(p=>(p.board||'HSC')===activeBoard&&p.subject===subject&&p.chapter);}catch(e){}
+ const qs=currentQuestions().filter(q=>q.subject===subject);
+ const names=[...new Set([...qs.map(q=>q.chapter),...papers.map(p=>p.chapter)])].sort((a,b)=>a.localeCompare(b));
+ grid.innerHTML='';
+ if(!names.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No chapters yet</b>Add a question or upload a paper with a chapter name to see it here.</div>';return;}
+ names.forEach(ch=>{
+  const cq=qs.filter(q=>q.chapter===ch),cp=papers.filter(p=>p.chapter===ch),marks=cq.reduce((t,q)=>t+(Number(q.marks)||0),0);
+  const card=document.createElement('article');card.className='chapter-card';
+  const h=document.createElement('h3');h.textContent=ch;
+  const meta=document.createElement('p');meta.textContent=`${cq.length} question${cq.length===1?'':'s'}${marks?' · '+marks+' marks':''} · ${cp.length} file${cp.length===1?'':'s'}`;
+  const acts=document.createElement('div');acts.className='q-actions';
+  if(cq.length){const b=document.createElement('button');b.className='primary';b.textContent='Download PDF';b.onclick=()=>printChapter(subject,ch);const v=document.createElement('button');v.className='secondary';v.textContent='View questions';v.onclick=()=>{filterSubject(subject);$('searchBox').value=ch;renderQuestions();};acts.append(b,v);}
+  card.append(h,meta,acts);
+  cp.forEach(p=>{const row=document.createElement('div');row.className='chapter-file';const n=document.createElement('span');n.textContent=`${p.name} (${p.year})`;const d=document.createElement('button');d.className='secondary';d.textContent='Download';d.onclick=()=>downloadPaper(p.id);row.append(n,d);card.append(row);});
+  grid.append(card);
+ });
+}
+</script>
+</body>
+</html>
